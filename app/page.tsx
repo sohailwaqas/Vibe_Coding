@@ -1,69 +1,15 @@
-import Image from "next/image";
+const products = [
+  { name: "Pepsi 1.5L", sku: "PEP-15-24", stock: "1,280", level: 86, tone: "blue" },
+  { name: "7UP 1.5L", sku: "7UP-15-24", stock: "940", level: 62, tone: "green" },
+  { name: "Mountain Dew 1.5L", sku: "MD-15-24", stock: "638", level: 42, tone: "yellow" },
+  { name: "Sting 250ml", sku: "ST-250-24", stock: "312", level: 21, tone: "red" },
+];
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <main className="app-shell"><aside className="sidebar"><div className="brand"><b>P</b>Pulse<span>.</span></div><div className="warehouse">⌂ <div><small>WORKSPACE</small><strong>Karachi Central</strong></div><i>⌄</i></div><nav><a className="active" href="#overview">⊞ Overview</a><a href="#inventory">▦ Inventory</a><a href="#orders">↗ Orders <em>12</em></a><a href="#customers">♙ Customers</a><a href="#reports">◔ Reports</a></nav><div className="side-bottom"><a href="#settings">⚙ Settings</a><div className="help"><b>?</b><div><strong>Need a hand?</strong><small>Visit the help center</small></div></div><div className="profile"><b>AS</b><div><strong>Ahmed Siddiqui</strong><small>Operations Manager</small></div><i>•••</i></div></div></aside><section className="content" id="overview"><header><div className="mobile-brand"><b>P</b>Pulse<span>.</span></div><div className="header-actions"><button>⌕</button><button className="bell">♧<i /></button><time>Tuesday, 03 December 2026</time></div></header><div className="heading"><div><p>GOOD MORNING, AHMED</p><h1>Here&apos;s your inventory snapshot.</h1><small>Keep your warehouse moving and your shelves full.</small></div><button className="primary">＋ New order</button></div><section className="metrics"><Metric icon="▦" tone="blue" label="Total units in stock" value="18,642" foot="↑ 4.8%  vs. last month"/><Metric icon="◒" tone="orange" label="Inventory value" value="Rs. 4.28M" foot="↑ 2.3%  vs. last month"/><Metric icon="△" tone="red" label="Low stock items" value="7 items" foot="Needs attention"/><Metric icon="↗" tone="violet" label="Today’s dispatches" value="24 orders" foot="8 pending pickup"/></section><section className="main-grid"><article className="panel stock" id="inventory"><PanelTitle title="Stock overview" text="Current inventory across your best movers" action="View all inventory →"/><div className="table-scroll"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th>IN STOCK</th><th>STOCK LEVEL</th><th /></tr></thead><tbody>{products.map(p=><tr key={p.sku}><td><div className="product"><b className={`bottle ${p.tone}`}>▮</b>{p.name}</div></td><td className="muted">{p.sku}</td><td><strong>{p.stock}</strong> <span className="muted">units</span></td><td><div className="level"><i><b className={p.tone} style={{width:`${p.level}%`}} /></i>{p.level}%</div></td><td>•••</td></tr>)}</tbody></table></div></article><div className="right-stack"><article className="panel alerts"><PanelTitle title="Attention needed" text="Items that need a quick look" action="3"/><Alert tone="yellow" title="Sting 250ml is running low" text="312 units left · Reorder soon"/><Alert tone="red" title="2 items out of stock" text="View unavailable products"/><button className="all-alerts">View all alerts →</button></article><article className="panel quick"><h2>Quick actions</h2><button><b className="blue">＋</b><span><strong>Add stock</strong><small>Record incoming inventory</small></span></button><button><b className="orange">↗</b><span><strong>Dispatch order</strong><small>Send products to a customer</small></span></button></article></div></section><section className="panel movements"><PanelTitle title="Recent movement" text="Latest activity in your warehouse" action="View activity →"/><div className="movement-grid"><Movement icon="↓" tone="in" title="Stock received" detail="Pepsi 1.5L · 240 units added" time="10 min ago"/><Movement icon="↑" tone="out" title="Order dispatched  #ORD-1042" detail="Metro Cash & Carry · 86 units" time="32 min ago"/><Movement icon="↓" tone="in" title="Stock received" detail="7UP 1.5L · 120 units added" time="1 hr ago"/></div></section></section></main>;
 }
+
+function Metric({icon,tone,label,value,foot}:{icon:string;tone:string;label:string;value:string;foot:string}){return <article className="metric"><b className={`metric-icon ${tone}`}>{icon}</b><div><p>{label}</p><h2>{value}</h2><small className={foot.startsWith("↑")?"positive":"warning"}>{foot}</small></div></article>}
+function PanelTitle({title,text,action}:{title:string;text:string;action:string}){return <div className="panel-title"><div><h2>{title}</h2><p>{text}</p></div><button>{action}</button></div>}
+function Alert({tone,title,text}:{tone:string;title:string;text:string}){return <div className="alert"><b className={tone}>!</b><div><strong>{title}</strong><small>{text}</small></div><i>›</i></div>}
+function Movement({icon,tone,title,detail,time}:{icon:string;tone:string;title:string;detail:string;time:string}){return <div className="movement"><b className={tone}>{icon}</b><p><strong>{title}</strong><small>{detail}</small></p><time>{time}</time></div>}
